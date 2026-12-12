@@ -1,0 +1,44 @@
+pipeline:
+  name: iot-telemetry-ingestion
+  batch_size: 25
+  batch_timeout_seconds: 1.0
+  max_retries: 3
+  retry_backoff_seconds: 0.1
+
+broker:
+  # Supported backends: "wal" (durable partitioned local commit-log) or "kafka" (Apache Kafka)
+  backend: wal
+  topic: iot.telemetry.raw
+  dlq_topic: iot.telemetry.dlq
+  consumer_group: iot-lakehouse-ingestor
+  partitions: 4
+  wal_dir: data/broker
+  kafka:
+    bootstrap_servers: localhost:9092
+    auto_offset_reset: earliest
+    session_timeout_ms: 10000
+
+schema_registry:
+  subject: iot.telemetry
+  compatibility_mode: BACKWARD
+  allow_auto_evolution: true
+  registry_db_path: data/schema_registry/registry.db
+  initial_schemas_dir: config/schemas
+
+transform:
+  devices_file: config/devices.json
+  quarantine_out_of_range: false
+  strict_type_coercion: false
+
+storage:
+  lakehouse_dir: data/lakehouse
+  warehouse_db_path: data/warehouse/iot_analytics.db
+  enable_online_ddl: true
+  compress_bronze: true
+
+monitoring:
+  log_level: INFO
+  json_logs: true
+  alerts_log_path: data/monitoring/alerts.jsonl
+  dq_failure_rate_alert_threshold: 0.10
+  metrics_port: 0

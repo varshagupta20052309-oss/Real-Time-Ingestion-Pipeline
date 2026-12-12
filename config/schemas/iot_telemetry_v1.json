@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "subject": "iot.telemetry",
+  "description": "Baseline IoT telemetry schema (Firmware v1.x)",
+  "compatibility_mode": "BACKWARD",
+  "json_schema": {
+    "type": "object",
+    "required": ["device_id", "event_timestamp"],
+    "properties": {
+      "device_id": { "type": "string" },
+      "event_timestamp": { "type": "string" },
+      "firmware_version": { "type": "string", "default": "1.0.0" },
+      "temperature_c": { "type": ["number", "null"], "default": null },
+      "humidity_pct": { "type": ["number", "null"], "default": null },
+      "battery_pct": { "type": ["number", "null"], "default": null },
+      "signal_rssi": { "type": ["integer", "null"], "default": null },
+      "status": { "type": "string", "default": "OK" }
+    }
+  },
+  "aliases": {
+    "device_id": ["device_id", "deviceId", "dev_id", "sensor_id"],
+    "event_timestamp": ["event_timestamp", "timestamp", "ts", "recorded_at"],
+    "firmware_version": ["firmware_version", "firmware", "fw", "fw_version"],
+    "temperature_c": ["temperature_c", "temp_c", "temperature", "temp", "temp_celsius", "temperature_celsius"],
+    "humidity_pct": ["humidity_pct", "humidity", "hum", "relative_humidity"],
+    "battery_pct": ["battery_pct", "battery", "batt_pct", "batt"],
+    "signal_rssi": ["signal_rssi", "rssi", "rssi_dbm", "signal_strength"],
+    "status": ["status", "device_status", "state"]
+  }
+}

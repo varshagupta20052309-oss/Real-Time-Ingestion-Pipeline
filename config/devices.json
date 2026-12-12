@@ -1,0 +1,32 @@
+{
+  "sensor-hvac-001": {
+    "device_type": "HVAC_CONTROLLER",
+    "facility": "plant-north",
+    "zone": "cleanroom-a",
+    "expected_firmware": "1.0.0"
+  },
+  "sensor-hvac-002": {
+    "device_type": "HVAC_CONTROLLER",
+    "facility": "plant-north",
+    "zone": "warehouse-b",
+    "expected_firmware": "2.0.0"
+  },
+  "sensor-env-003": {
+    "device_type": "ENV_MONITOR",
+    "facility": "plant-south",
+    "zone": "cold-storage-1",
+    "expected_firmware": "3.0.0"
+  },
+  "sensor-vib-004": {
+    "device_type": "INDUSTRIAL_VIBRATION",
+    "facility": "plant-south",
+    "zone": "turbine-hall",
+    "expected_firmware": "4.0.0"
+  },
+  "sensor-env-005": {
+    "device_type": "ENV_MONITOR",
+    "facility": "plant-east",
+    "zone": "server-rack-3",
+    "expected_firmware": "4.0.0"
+  }
+}

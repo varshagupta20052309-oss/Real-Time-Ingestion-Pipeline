@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "subject": "iot.telemetry",
+  "description": "Firmware v3.x: adds co2_ppm and battery_voltage_v, deprecates signal_rssi (optional/null)",
+  "compatibility_mode": "BACKWARD",
+  "json_schema": {
+    "type": "object",
+    "required": ["device_id", "event_timestamp"],
+    "properties": {
+      "device_id": { "type": "string" },
+      "event_timestamp": { "type": "string" },
+      "firmware_version": { "type": "string", "default": "3.0.0" },
+      "temperature_c": { "type": ["number", "null"], "default": null },
+      "humidity_pct": { "type": ["number", "null"], "default": null },
+      "battery_pct": { "type": ["number", "null"], "default": null },
+      "battery_voltage_v": { "type": ["number", "null"], "default": null },
+      "signal_rssi": { "type": ["integer", "null"], "default": null },
+      "pressure_hpa": { "type": ["number", "null"], "default": null },
+      "co2_ppm": { "type": ["number", "null"], "default": null },
+      "status": { "type": "string", "default": "OK" }
+    }
+  },
+  "aliases": {
+    "co2_ppm": ["co2_ppm", "co2", "carbon_dioxide_ppm"],
+    "battery_voltage_v": ["battery_voltage_v", "battery_v", "vbat"]
+  }
+}

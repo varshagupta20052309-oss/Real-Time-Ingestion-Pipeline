@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "subject": "iot.telemetry",
+  "description": "Firmware v2.x: adds pressure_hpa and supports renamed camelCase/epoch fields",
+  "compatibility_mode": "BACKWARD",
+  "json_schema": {
+    "type": "object",
+    "required": ["device_id", "event_timestamp"],
+    "properties": {
+      "device_id": { "type": "string" },
+      "event_timestamp": { "type": "string" },
+      "firmware_version": { "type": "string", "default": "2.0.0" },
+      "temperature_c": { "type": ["number", "null"], "default": null },
+      "humidity_pct": { "type": ["number", "null"], "default": null },
+      "battery_pct": { "type": ["number", "null"], "default": null },
+      "signal_rssi": { "type": ["integer", "null"], "default": null },
+      "pressure_hpa": { "type": ["number", "null"], "default": null },
+      "status": { "type": "string", "default": "OK" }
+    }
+  },
+  "aliases": {
+    "pressure_hpa": ["pressure_hpa", "pressure", "barometric_pressure", "press_hpa"]
+  }
+}
